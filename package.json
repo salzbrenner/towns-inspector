@@ -1,0 +1,38 @@
+{
+  "name": "towns-userop-debugger",
+  "version": "0.2.0",
+  "description": "UserOp debugger for Towns Protocol",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "type": "module",
+  "bin": {
+    "towns-debugger": "./dist/cli/index.js"
+  },
+  "scripts": {
+    "build": "bun run generate && tsc",
+    "dev": "tsc --watch",
+    "generate": "bun run scripts/generate-abis.ts",
+    "decode": "bun run src/cli/decode.ts",
+    "decode-revert": "bun run src/cli/decode-revert.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist src/generated"
+  },
+  "keywords": [
+    "towns-protocol",
+    "userop",
+    "debugging",
+    "account-abstraction"
+  ],
+  "author": "Evan",
+  "license": "MIT",
+  "dependencies": {
+    "@account-kit/smart-contracts": "^4.78.0",
+    "@towns-protocol/generated": "^0.0.415",
+    "viem": "^2.39.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.3"
+  }
+}
