@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UserOp Debugger</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/@picocss/pico@latest/css/pico.min.css"
+    />
+  </head>
+  <body>
+    <main class="container">
+      <h1>UserOp Debugger</h1>
+      
+      <article>
+        <header>
+          <h2>Decode Calldata</h2>
+        </header>
+        <form id="decode-form">
+          <input
+            type="text"
+            id="calldata"
+            name="calldata"
+            placeholder="0x34fcd5be..."
+            required
+          />
+          <button type="submit">Decode</button>
+        </form>
+      </article>
+
+      <article id="result-container" style="display: none;">
+        <header>
+          <h2>Result</h2>
+        </header>
+        <div id="result"></div>
+      </article>
+
+      <article>
+        <header>
+          <h2>Decode Revert Data</h2>
+        </header>
+        <form id="revert-form">
+          <input
+            type="text"
+            id="revert-data"
+            name="revert-data"
+            placeholder="0xf1739e70..."
+            required
+          />
+          <button type="submit">Decode</button>
+        </form>
+      </article>
+
+      <article id="revert-result-container" style="display: none;">
+        <header>
+          <h2>Revert Result</h2>
+        </header>
+        <div id="revert-result"></div>
+      </article>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

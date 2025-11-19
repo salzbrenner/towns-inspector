@@ -1,0 +1,25 @@
+{
+  "name": "@ops-debugger/cli",
+  "version": "0.2.0",
+  "description": "CLI tool for UserOp debugging",
+  "type": "module",
+  "bin": {
+    "ops-decode": "./dist/decode.js",
+    "ops-decode-revert": "./dist/decode-revert.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "typecheck": "tsc --noEmit",
+    "decode": "bun run src/decode.ts",
+    "decode-revert": "bun run src/decode-revert.ts"
+  },
+  "dependencies": {
+    "@ops-debugger/core": "workspace:*",
+    "viem": "^2.39.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 
 import { decodeErrorResult, isHex, type Hex } from "viem";
-import { loadTownsABIs } from "../loaders/abis.js";
+import { loadTownsABIs } from "@ops-debugger/core";
 
 async function main() {
   const revertData = process.argv[2];

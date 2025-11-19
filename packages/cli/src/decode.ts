@@ -1,8 +1,7 @@
 #!/usr/bin/env bun
 
 import { isHex, type Hex } from "viem";
-import { decodeUserOp } from "../decoders/userops.js";
-import { loadTownsABIs } from "../loaders/abis.js";
+import { decodeUserOp, loadTownsABIs } from "@ops-debugger/core";
 
 function main() {
   const callData = process.argv[2];

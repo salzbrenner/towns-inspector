@@ -8,7 +8,7 @@
 import { readdirSync, writeFileSync, mkdirSync } from 'fs'
 import { join } from 'path'
 
-const OUTPUT_PATH = join(process.cwd(), 'src/generated')
+const OUTPUT_PATH = join(process.cwd(), 'packages/core/src/generated')
 const ABIS_PATH = join(process.cwd(), 'node_modules/@towns-protocol/generated/dev/abis')
 
 async function main() {

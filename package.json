@@ -1,38 +1,27 @@
 {
-  "name": "towns-userop-debugger",
+  "name": "ops-debugger",
   "version": "0.2.0",
-  "description": "UserOp debugger for Towns Protocol",
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
-  "type": "module",
-  "bin": {
-    "towns-debugger": "./dist/cli/index.js"
-  },
-  "scripts": {
-    "build": "bun run generate && tsc",
-    "dev": "tsc --watch",
-    "generate": "bun run scripts/generate-abis.ts",
-    "decode": "bun run src/cli/decode.ts",
-    "decode-revert": "bun run src/cli/decode-revert.ts",
-    "test": "bun test",
-    "typecheck": "tsc --noEmit",
-    "clean": "rm -rf dist src/generated"
-  },
-  "keywords": [
-    "towns-protocol",
-    "userop",
-    "debugging",
-    "account-abstraction"
+  "private": true,
+  "workspaces": [
+    "packages/*"
   ],
-  "author": "Evan",
-  "license": "MIT",
-  "dependencies": {
-    "@account-kit/smart-contracts": "^4.78.0",
-    "@towns-protocol/generated": "^0.0.415",
-    "viem": "^2.39.2"
+  "scripts": {
+    "build": "bun run generate && bun run --filter='*' build",
+    "dev:cli": "bun run --filter=@ops-debugger/cli dev",
+    "dev:web": "bun run --filter=@ops-debugger/web dev",
+    "generate": "bun run scripts/generate-abis.ts",
+    "decode": "bun run packages/cli/src/decode.ts",
+    "decode-revert": "bun run packages/cli/src/decode-revert.ts",
+    "typecheck": "bun run --filter='*' typecheck",
+    "clean": "rm -rf packages/*/dist packages/core/src/generated"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
     "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@account-kit/smart-contracts": "^4.78.0",
+    "@towns-protocol/generated": "^0.0.416",
+    "viem": "^2.39.3"
   }
 }

@@ -1,0 +1,22 @@
+{
+  "name": "@ops-debugger/core",
+  "version": "0.2.0",
+  "description": "Core decoder logic for UserOp debugging",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@account-kit/smart-contracts": "^4.78.0",
+    "@towns-protocol/generated": "^0.0.415",
+    "viem": "^2.39.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.3"
+  }
+}
