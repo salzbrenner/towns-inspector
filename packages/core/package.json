@@ -1,7 +1,7 @@
 {
-  "name": "@ops-debugger/core",
+  "name": "@towns-inspector/core",
   "version": "0.2.0",
-  "description": "Core decoder logic for UserOp debugging",
+  "description": "Core functionality for Towns protocol inspection and debugging",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "type": "module",

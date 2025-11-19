@@ -5,7 +5,7 @@ import {
   getEnvironmentName,
   getWalletLinkInfo,
   type Environment,
-} from "@ops-debugger/core";
+} from "@towns-inspector/core";
 import { isHex, isAddress, type Hex, type Address } from "viem";
 
 const environment: Environment = (import.meta.env.VITE_ENVIRONMENT ||
@@ -15,7 +15,7 @@ const { mergedAbi, selectorToName, knownContracts } =
 
 // Alpine.js component
 Alpine.data("opDebugger", () => ({
-  title: `UserOp Debugger (${environment})`,
+  title: `Towns Inspector (${environment})`,
   environment,
   calldataInput: "",
   calldataResult: null as any,
@@ -26,7 +26,7 @@ Alpine.data("opDebugger", () => ({
 
   init() {
     // Set page title
-    document.title = `UserOp Debugger - ${getEnvironmentName(environment)}`;
+    document.title = `Towns Inspector - ${getEnvironmentName(environment)}`;
     console.log(`✓ Loaded with environment: ${environment}`);
   },
 

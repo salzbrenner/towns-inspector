@@ -1,7 +1,7 @@
 {
-  "name": "@ops-debugger/web",
+  "name": "@towns-inspector/web",
   "version": "0.2.0",
-  "description": "Web UI for UserOp debugging",
+  "description": "Web UI for Towns protocol inspection and debugging",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -13,7 +13,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@ops-debugger/core": "workspace:*",
+    "@towns-inspector/core": "workspace:*",
     "alpinejs": "^3.15.2"
   },
   "devDependencies": {

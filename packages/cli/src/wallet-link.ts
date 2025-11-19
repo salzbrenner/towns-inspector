@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { getWalletLinkInfo, type Environment } from "@ops-debugger/core";
+import { getWalletLinkInfo, type Environment } from "@towns-inspector/core";
 import type { Address } from "viem";
 
 const args = process.argv.slice(2);

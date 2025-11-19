@@ -15,14 +15,15 @@
       },
     },
     "packages/cli": {
-      "name": "@ops-debugger/cli",
+      "name": "@towns-inspector/cli",
       "version": "0.2.0",
       "bin": {
-        "ops-decode": "./dist/decode.js",
-        "ops-decode-revert": "./dist/decode-revert.js",
+        "towns-decode": "./dist/decode.js",
+        "towns-decode-revert": "./dist/decode-revert.js",
+        "towns-wallet-link": "./dist/wallet-link.js",
       },
       "dependencies": {
-        "@ops-debugger/core": "workspace:*",
+        "@towns-inspector/core": "workspace:*",
         "viem": "^2.39.2",
       },
       "devDependencies": {
@@ -31,7 +32,7 @@
       },
     },
     "packages/core": {
-      "name": "@ops-debugger/core",
+      "name": "@towns-inspector/core",
       "version": "0.2.0",
       "dependencies": {
         "@account-kit/smart-contracts": "^4.78.0",
@@ -44,10 +45,10 @@
       },
     },
     "packages/web": {
-      "name": "@ops-debugger/web",
+      "name": "@towns-inspector/web",
       "version": "0.2.0",
       "dependencies": {
-        "@ops-debugger/core": "workspace:*",
+        "@towns-inspector/core": "workspace:*",
         "alpinejs": "^3.15.2",
       },
       "devDependencies": {
@@ -186,12 +187,6 @@
 
     "@noble/hashes": ["@noble/hashes@1.8.0", "", {}, "sha512-jCs9ldd7NwzpgXDIf6P3+NrHh9/sD6CQdxHyjQI+h/6rDNo88ypBxxz45UDuZHz9r3tNz7N/VInSVoVdtXEI4A=="],
 
-    "@ops-debugger/cli": ["@ops-debugger/cli@workspace:packages/cli"],
-
-    "@ops-debugger/core": ["@ops-debugger/core@workspace:packages/core"],
-
-    "@ops-debugger/web": ["@ops-debugger/web@workspace:packages/web"],
-
     "@rollup/rollup-android-arm-eabi": ["@rollup/rollup-android-arm-eabi@4.53.2", "", { "os": "android", "cpu": "arm" }, "sha512-yDPzwsgiFO26RJA4nZo8I+xqzh7sJTZIWQOxn+/XOdPE31lAvLIYCKqjV+lNH/vxE2L2iH3plKxDCRK6i+CwhA=="],
 
     "@rollup/rollup-android-arm64": ["@rollup/rollup-android-arm64@4.53.2", "", { "os": "android", "cpu": "arm64" }, "sha512-k8FontTxIE7b0/OGKeSN5B6j25EuppBcWM33Z19JoVT7UTXFSo3D9CdU39wGTeb29NO3XxpMNauh09B+Ibw+9g=="],
@@ -267,6 +262,12 @@
     "@solana/web3.js": ["@solana/web3.js@1.98.4", "", { "dependencies": { "@babel/runtime": "^7.25.0", "@noble/curves": "^1.4.2", "@noble/hashes": "^1.4.0", "@solana/buffer-layout": "^4.0.1", "@solana/codecs-numbers": "^2.1.0", "agentkeepalive": "^4.5.0", "bn.js": "^5.2.1", "borsh": "^0.7.0", "bs58": "^4.0.1", "buffer": "6.0.3", "fast-stable-stringify": "^1.0.0", "jayson": "^4.1.1", "node-fetch": "^2.7.0", "rpc-websockets": "^9.0.2", "superstruct": "^2.0.2" } }, "sha512-vv9lfnvjUsRiq//+j5pBdXig0IQdtzA0BRZ3bXEP4KaIyF1CcaydWqgyzQgfZMNIsWNWmG+AUHwPy4AHOD6gpw=="],
 
     "@swc/helpers": ["@swc/helpers@0.5.17", "", { "dependencies": { "tslib": "^2.8.0" } }, "sha512-5IKx/Y13RsYd+sauPb2x+U/xZikHjolzfuDgTAl/Tdf3Q8rslRvC19NKDLgAJQ6wsqADk10ntlv08nPFw/gO/A=="],
+
+    "@towns-inspector/cli": ["@towns-inspector/cli@workspace:packages/cli"],
+
+    "@towns-inspector/core": ["@towns-inspector/core@workspace:packages/core"],
+
+    "@towns-inspector/web": ["@towns-inspector/web@workspace:packages/web"],
 
     "@towns-protocol/generated": ["@towns-protocol/generated@0.0.416", "", { "dependencies": { "@ethersproject/abi": "^5.8.0", "@ethersproject/providers": "^5.8.0", "ethers": "^5.8.0" } }, "sha512-D/LWKjhW8QTz/b8ff85elaUyOSe9hJr1DSsE3gprQQwGXUF0YgAlRZ4/dXa98qjrM7TgxvCo/1wZeeZWay/hJg=="],
 
@@ -510,13 +511,11 @@
 
     "@ethersproject/providers/ws": ["ws@8.18.0", "", { "peerDependencies": { "bufferutil": "^4.0.1", "utf-8-validate": ">=5.0.2" }, "optionalPeers": ["bufferutil", "utf-8-validate"] }, "sha512-8VbfWfHLbbwu3+N6OKsOMpBdT4kXPDDB9cJk2bJ6mh9ucxdlnNvH1e+roYkKmN9Nxw2yjz7VzeO9oOz2zJ04Pw=="],
 
-    "@ops-debugger/cli/viem": ["viem@2.39.2", "", { "dependencies": { "@noble/curves": "1.9.1", "@noble/hashes": "1.8.0", "@scure/bip32": "1.7.0", "@scure/bip39": "1.6.0", "abitype": "1.1.0", "isows": "1.0.7", "ox": "0.9.6", "ws": "8.18.3" }, "peerDependencies": { "typescript": ">=5.0.4" }, "optionalPeers": ["typescript"] }, "sha512-EJPt+T0AkMxKvBRPFHYMLMuvcHiIhoYItkioHRGCkkm6LBSwlK6l9DNzoKA9S09LP003BiMeYddVjVso+lg2Og=="],
-
-    "@ops-debugger/core/@towns-protocol/generated": ["@towns-protocol/generated@0.0.415", "", { "dependencies": { "@ethersproject/abi": "^5.8.0", "@ethersproject/providers": "^5.8.0", "ethers": "^5.8.0" } }, "sha512-FTCGlyVSTRrnSQyWZzVOEkN4OA8GZlND49ClAeZcuNwCBUQr9qaVb3kAOkozEKzYuq1nOx9vcFVjjPigmM7mWw=="],
-
     "@segment/analytics.js-video-plugins/unfetch": ["unfetch@3.1.2", "", {}, "sha512-L0qrK7ZeAudGiKYw6nzFjnJ2D5WHblUBwmHIqtPS6oKUd+Hcpk7/hKsSmcHsTlpd1TbTNsiRBUKRq3bHLNIqIw=="],
 
     "@solana/errors/commander": ["commander@14.0.2", "", {}, "sha512-TywoWNNRbhoD0BXs1P3ZEScW8W5iKrnbithIl0YH+uCmBd0QpPOA8yc82DS3BIE5Ma6FnBVUsJ7wVUDz4dvOWQ=="],
+
+    "@towns-inspector/core/@towns-protocol/generated": ["@towns-protocol/generated@0.0.415", "", { "dependencies": { "@ethersproject/abi": "^5.8.0", "@ethersproject/providers": "^5.8.0", "ethers": "^5.8.0" } }, "sha512-FTCGlyVSTRrnSQyWZzVOEkN4OA8GZlND49ClAeZcuNwCBUQr9qaVb3kAOkozEKzYuq1nOx9vcFVjjPigmM7mWw=="],
 
     "elliptic/bn.js": ["bn.js@4.12.2", "", {}, "sha512-n4DSx829VRTRByMRGdjQ9iqsN0Bh4OolPsFnaZBLcbi8iXcB+kJ9s7EnRt4wILZNV3kPLHkRVfOc/HvhC3ovDw=="],
 

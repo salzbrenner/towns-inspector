@@ -1,12 +1,12 @@
 {
-  "name": "@ops-debugger/cli",
+  "name": "@towns-inspector/cli",
   "version": "0.2.0",
-  "description": "CLI tool for UserOp debugging",
+  "description": "CLI tools for Towns protocol inspection and debugging",
   "type": "module",
   "bin": {
-    "ops-decode": "./dist/decode.js",
-    "ops-decode-revert": "./dist/decode-revert.js",
-    "ops-wallet-link": "./dist/wallet-link.js"
+    "towns-decode": "./dist/decode.js",
+    "towns-decode-revert": "./dist/decode-revert.js",
+    "towns-wallet-link": "./dist/wallet-link.js"
   },
   "scripts": {
     "build": "tsc",
@@ -17,7 +17,7 @@
     "wallet-link": "bun run src/wallet-link.ts"
   },
   "dependencies": {
-    "@ops-debugger/core": "workspace:*",
+    "@towns-inspector/core": "workspace:*",
     "viem": "^2.39.2"
   },
   "devDependencies": {

@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 
 import { decodeErrorResult, isHex, type Hex } from "viem";
-import { loadTownsABIs, type Environment } from "@ops-debugger/core";
+import { loadTownsABIs, type Environment } from "@towns-inspector/core";
 
 async function main() {
   const args = process.argv.slice(2);

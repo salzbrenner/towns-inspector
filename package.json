@@ -1,5 +1,5 @@
 {
-  "name": "ops-debugger",
+  "name": "towns-inspector",
   "version": "0.2.0",
   "private": true,
   "workspaces": [
@@ -7,11 +7,12 @@
   ],
   "scripts": {
     "build": "bun run generate && bun run --filter='*' build",
-    "dev:cli": "bun run --filter=@ops-debugger/cli dev",
-    "dev:web": "bun run --filter=@ops-debugger/web dev",
+    "dev:cli": "bun run --filter=@towns-inspector/cli dev",
+    "dev:web": "bun run --filter=@towns-inspector/web dev",
     "generate": "bun run scripts/generate-abis.ts",
     "decode": "bun run packages/cli/src/decode.ts",
     "decode-revert": "bun run packages/cli/src/decode-revert.ts",
+    "wallet-link": "bun run packages/cli/src/wallet-link.ts",
     "typecheck": "bun run --filter='*' typecheck",
     "clean": "rm -rf packages/*/dist packages/core/src/generated"
   },
