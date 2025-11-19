@@ -37,6 +37,16 @@
           <h2>Result</h2>
         </header>
 
+        <!-- UserOp Type -->
+        <div x-show="calldataResult?.nestedCalls">
+          <h3>UserOp Type</h3>
+          <p>
+            <strong
+              x-text="calldataResult?.mainFunction?.functionName"
+            ></strong>
+          </p>
+        </div>
+
         <div>
           <h3>Main Function</h3>
           <template x-if="calldataResult?.mainFunction.success">
@@ -53,12 +63,38 @@
                   <span x-text="calldataResult.mainFunction.selector"></span
                 ></code>
               </p>
-              
-              <!-- Main Function Arguments -->
-              <template x-if="calldataResult.mainFunction.args && Object.keys(calldataResult.mainFunction.args).length > 0">
+
+              <!-- Main Function Arguments (for execute/executeBatch - simple display) -->
+              <template
+                x-if="calldataResult.nestedCalls && calldataResult.mainFunction.argsWithNames && Object.keys(calldataResult.mainFunction.argsWithNames).length > 0"
+              >
                 <div>
                   <h4>Arguments:</h4>
-                  <template x-for="[key, value] in Object.entries(calldataResult.mainFunction.args)" :key="key">
+                  <template
+                    x-for="[key, value] in Object.entries(calldataResult.mainFunction.argsWithNames)"
+                    :key="key"
+                  >
+                    <p>
+                      <strong x-text="key"></strong>:
+                      <code
+                        style="word-break: break-all; white-space: pre-wrap"
+                        x-text="formatValue(value)"
+                      ></code>
+                    </p>
+                  </template>
+                </div>
+              </template>
+
+              <!-- Main Function Arguments (for other functions - accordion display) -->
+              <template
+                x-if="!calldataResult.nestedCalls && calldataResult.mainFunction.argsWithNames && Object.keys(calldataResult.mainFunction.argsWithNames).length > 0"
+              >
+                <div>
+                  <h4>Arguments:</h4>
+                  <template
+                    x-for="[key, value] in Object.entries(calldataResult.mainFunction.argsWithNames)"
+                    :key="key"
+                  >
                     <details open>
                       <summary><strong x-text="key"></strong></summary>
                       <pre><code x-text="formatValue(value)"></code></pre>
@@ -121,12 +157,12 @@
                     </p>
 
                     <template
-                      x-if="call.decoded.args && Object.keys(call.decoded.args).length > 0"
+                      x-if="call.decoded.argsWithNames && Object.keys(call.decoded.argsWithNames).length > 0"
                     >
                       <div>
                         <h4>Arguments:</h4>
                         <template
-                          x-for="[key, value] in Object.entries(call.decoded.args)"
+                          x-for="[key, value] in Object.entries(call.decoded.argsWithNames)"
                           :key="key"
                         >
                           <details open>

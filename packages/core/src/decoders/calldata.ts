@@ -9,6 +9,7 @@ export interface DecodedCallData<abi extends Abi> {
   success: boolean;
   functionName?: string;
   args?: DecodeFunctionDataReturnType<abi>["args"];
+  argsWithNames?: Record<string, any>;
   selector?: string;
   error?: string;
   rawData: Hex;
@@ -45,10 +46,27 @@ export function decodeCallData(
       data: callData,
     });
 
+    // Find the function definition to get parameter names
+    const abiFunction = abi.find(
+      (item) =>
+        item.type === "function" &&
+        item.name === decoded.functionName
+    );
+
+    // Create a named args object
+    const argsWithNames: Record<string, any> = {};
+    if (abiFunction && abiFunction.type === "function" && decoded.args) {
+      abiFunction.inputs.forEach((input, index) => {
+        const paramName = input.name || `param${index}`;
+        argsWithNames[paramName] = (decoded.args as any)[index];
+      });
+    }
+
     return {
       success: true,
       functionName,
       args: decoded.args,
+      argsWithNames,
       selector,
       rawData: callData,
     };

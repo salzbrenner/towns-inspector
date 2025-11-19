@@ -53,12 +53,25 @@ function decodeExecuteBatch(
     decoded: decodeCallData(abi, selectorToName, call.data),
   }));
 
+  // Create argsWithNames for executeBatch
+  const abiFunction = semiModularAccountBytecodeAbi.find(
+    (item) => item.type === "function" && item.name === "executeBatch"
+  );
+  const argsWithNames: Record<string, any> = {};
+  if (abiFunction && abiFunction.type === "function") {
+    abiFunction.inputs.forEach((input, index) => {
+      const paramName = input.name || `param${index}`;
+      argsWithNames[paramName] = (decoded.args as any)[index];
+    });
+  }
+
   return {
     mainFunction: {
       success: true,
       functionName: `SemiModularAccount.${decoded.functionName}`,
       selector: selector,
       args: decoded.args,
+      argsWithNames,
       rawData: callData,
     },
     nestedCalls,
@@ -82,12 +95,25 @@ function decodeExecute(
   const [target, value, data] = decoded.args;
   const selector = callData.substring(0, 10);
 
+  // Create argsWithNames for execute
+  const abiFunction = semiModularAccountBytecodeAbi.find(
+    (item) => item.type === "function" && item.name === "execute"
+  );
+  const argsWithNames: Record<string, any> = {};
+  if (abiFunction && abiFunction.type === "function") {
+    abiFunction.inputs.forEach((input, index) => {
+      const paramName = input.name || `param${index}`;
+      argsWithNames[paramName] = (decoded.args as any)[index];
+    });
+  }
+
   return {
     mainFunction: {
       success: true,
       functionName: `SemiModularAccount.${decoded.functionName}`,
       selector: selector,
       args: decoded.args,
+      argsWithNames,
       rawData: callData,
     },
     nestedCalls: [
