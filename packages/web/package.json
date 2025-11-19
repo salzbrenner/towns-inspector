@@ -5,13 +5,19 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:alpha": "vite --mode alpha",
+    "dev:omega": "vite --mode omega",
     "build": "vite build",
+    "build:alpha": "vite build --mode alpha",
+    "build:omega": "vite build --mode omega",
     "preview": "vite preview"
   },
   "dependencies": {
-    "@ops-debugger/core": "workspace:*"
+    "@ops-debugger/core": "workspace:*",
+    "alpinejs": "^3.15.2"
   },
   "devDependencies": {
+    "@types/alpinejs": "^3.13.11",
     "typescript": "^5.9.3",
     "vite": "^5.0.0"
   }

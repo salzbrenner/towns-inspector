@@ -1,13 +1,15 @@
 import { Address, Hex, toFunctionSelector, type AbiItem } from "viem";
 import { TOWNS_ABIS } from "../generated/abis.js";
+import { getDeployments, type Environment } from "./deployments.js";
 
 export interface LoadedABIs {
   mergedAbi: AbiItem[];
   selectorToName: Map<Hex, string>;
   knownContracts: Map<Address, string>;
+  environment: Environment;
 }
 
-export function loadTownsABIs(): LoadedABIs {
+export function loadTownsABIs(environment: Environment = 'omega'): LoadedABIs {
   const mergedAbi: AbiItem[] = [];
   const selectorToName = new Map<Hex, string>();
   const knownContracts = new Map<Address, string>();
@@ -24,11 +26,31 @@ export function loadTownsABIs(): LoadedABIs {
     }
   }
 
-  knownContracts.set("0x9978c826b883a855de80921f662e9d681bfd6932", "Towns");
+  // Load contract addresses from deployments
+  const deployments = getDeployments(environment);
+  
+  // Map known contract addresses with friendly names
+  const contractNameMap: Record<string, string> = {
+    spaceFactory: 'SpaceFactory',
+    space: 'Space',
+    baseRegistry: 'BaseRegistry',
+    appRegistry: 'AppRegistry',
+    riverRegistry: 'RiverRegistry',
+    entryPoint: 'EntryPoint',
+    towns: 'Towns',
+  };
 
-  console.log("✓ Loaded Towns Protocol ABIs");
+  for (const [key, address] of Object.entries(deployments)) {
+    const name = contractNameMap[key] || key;
+    if (address) {
+      knownContracts.set(address.toLowerCase() as Address, name);
+    }
+  }
+
+  console.log(`✓ Loaded Towns Protocol ABIs (${environment})`);
   console.log(`  - ${Object.keys(TOWNS_ABIS).length} contracts`);
   console.log(`  - ${selectorToName.size} function selectors`);
+  console.log(`  - ${knownContracts.size} known contract addresses`);
 
-  return { mergedAbi, selectorToName, knownContracts };
+  return { mergedAbi, selectorToName, knownContracts, environment };
 }

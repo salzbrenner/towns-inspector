@@ -10,18 +10,20 @@
     />
   </head>
   <body>
-    <main class="container">
-      <h1>UserOp Debugger</h1>
-      
+    <main class="container" x-data="opDebugger">
+      <hgroup>
+        <h1>UserOp Debugger</h1>
+        <p x-text="`Environment: ${environment}`"></p>
+      </hgroup>
+      <!-- Decode Calldata -->
       <article>
         <header>
           <h2>Decode Calldata</h2>
         </header>
-        <form id="decode-form">
+        <form @submit.prevent="decodeCalldata">
           <input
             type="text"
-            id="calldata"
-            name="calldata"
+            x-model="calldataInput"
             placeholder="0x34fcd5be..."
             required
           />
@@ -29,22 +31,140 @@
         </form>
       </article>
 
-      <article id="result-container" style="display: none;">
+      <!-- Calldata Result -->
+      <article x-show="calldataResult" x-cloak>
         <header>
           <h2>Result</h2>
         </header>
-        <div id="result"></div>
+
+        <div>
+          <h3>Main Function</h3>
+          <template x-if="calldataResult?.mainFunction.success">
+            <div>
+              <p>
+                <strong
+                  >✓
+                  <span x-text="calldataResult.mainFunction.functionName"></span
+                ></strong>
+              </p>
+              <p>
+                <code
+                  >Selector:
+                  <span x-text="calldataResult.mainFunction.selector"></span
+                ></code>
+              </p>
+              
+              <!-- Main Function Arguments -->
+              <template x-if="calldataResult.mainFunction.args && Object.keys(calldataResult.mainFunction.args).length > 0">
+                <div>
+                  <h4>Arguments:</h4>
+                  <template x-for="[key, value] in Object.entries(calldataResult.mainFunction.args)" :key="key">
+                    <details open>
+                      <summary><strong x-text="key"></strong></summary>
+                      <pre><code x-text="formatValue(value)"></code></pre>
+                    </details>
+                  </template>
+                </div>
+              </template>
+            </div>
+          </template>
+          <template x-if="!calldataResult?.mainFunction.success">
+            <div>
+              <p>
+                <strong
+                  >✗ <span x-text="calldataResult?.mainFunction.error"></span
+                ></strong>
+              </p>
+              <p x-show="calldataResult?.mainFunction.selector">
+                <code
+                  >Selector:
+                  <span x-text="calldataResult?.mainFunction.selector"></span
+                ></code>
+              </p>
+            </div>
+          </template>
+        </div>
+
+        <!-- Nested Calls -->
+        <template
+          x-if="calldataResult?.nestedCalls && calldataResult.nestedCalls.length > 0"
+        >
+          <div>
+            <h3>
+              Nested Calls (<span
+                x-text="calldataResult.nestedCalls.length"
+              ></span
+              >)
+            </h3>
+
+            <template
+              x-for="(call, index) in calldataResult.nestedCalls"
+              :key="index"
+            >
+              <details>
+                <summary>
+                  <strong
+                    >[<span x-text="index + 1"></span>]
+                    <span x-text="call.decoded.functionName || 'Unknown'"></span
+                  ></strong>
+                </summary>
+                <p>
+                  <strong>Target:</strong> <code x-text="call.target"></code>
+                </p>
+                <p><strong>Value:</strong> <span x-text="call.value"></span></p>
+
+                <template x-if="call.decoded.success">
+                  <div>
+                    <p>
+                      <strong>Selector:</strong>
+                      <code x-text="call.decoded.selector"></code>
+                    </p>
+
+                    <template
+                      x-if="call.decoded.args && Object.keys(call.decoded.args).length > 0"
+                    >
+                      <div>
+                        <h4>Arguments:</h4>
+                        <template
+                          x-for="[key, value] in Object.entries(call.decoded.args)"
+                          :key="key"
+                        >
+                          <details open>
+                            <summary><strong x-text="key"></strong></summary>
+                            <pre><code x-text="formatValue(value)"></code></pre>
+                          </details>
+                        </template>
+                      </div>
+                    </template>
+                  </div>
+                </template>
+
+                <template x-if="!call.decoded.success">
+                  <p>
+                    <strong>Error:</strong>
+                    <span x-text="call.decoded.error"></span>
+                  </p>
+                </template>
+
+                <p x-show="getContractName(call.target)">
+                  <strong>📍 Contract:</strong>
+                  <span x-text="getContractName(call.target)"></span>
+                </p>
+              </details>
+            </template>
+          </div>
+        </template>
       </article>
 
+      <!-- Decode Revert Data -->
       <article>
         <header>
           <h2>Decode Revert Data</h2>
         </header>
-        <form id="revert-form">
+        <form @submit.prevent="decodeRevert">
           <input
             type="text"
-            id="revert-data"
-            name="revert-data"
+            x-model="revertInput"
             placeholder="0xf1739e70..."
             required
           />
@@ -52,11 +172,12 @@
         </form>
       </article>
 
-      <article id="revert-result-container" style="display: none;">
+      <!-- Revert Result -->
+      <article x-show="revertResult" x-cloak>
         <header>
           <h2>Revert Result</h2>
         </header>
-        <div id="revert-result"></div>
+        <div x-html="revertResult"></div>
       </article>
     </main>
 

@@ -1,18 +1,35 @@
 #!/usr/bin/env bun
 
 import { isHex, type Hex } from "viem";
-import { decodeUserOp, loadTownsABIs } from "@ops-debugger/core";
+import { decodeUserOp, loadTownsABIs, type Environment } from "@ops-debugger/core";
 
 function main() {
-  const callData = process.argv[2];
+  const args = process.argv.slice(2);
+  let environment: Environment = "omega";
+  let callData: string | undefined;
+
+  // Parse arguments
+  for (const arg of args) {
+    if (arg === "--alpha" || arg === "-a") {
+      environment = "alpha";
+    } else if (arg === "--omega" || arg === "-o") {
+      environment = "omega";
+    } else if (!callData) {
+      callData = arg;
+    }
+  }
 
   if (!callData || !isHex(callData)) {
-    console.error("Usage: bun run src/cli/decode.ts <calldata>");
-    console.error("Example: bun run src/cli/decode.ts 0x34fcd5be...");
+    console.error("Usage: bun run src/cli/decode.ts [--alpha|--omega] <calldata>");
+    console.error("Example: bun run src/cli/decode.ts --alpha 0x34fcd5be...");
+    console.error("");
+    console.error("Options:");
+    console.error("  --alpha, -a    Use alpha environment (Base Sepolia testnet)");
+    console.error("  --omega, -o    Use omega environment (Base mainnet) [default]");
     process.exit(1);
   }
 
-  const { mergedAbi, selectorToName, knownContracts } = loadTownsABIs();
+  const { mergedAbi, selectorToName, knownContracts } = loadTownsABIs(environment);
 
   console.log("\n🔍 Decoding UserOp calldata...\n");
   const result = decodeUserOp(mergedAbi, selectorToName, callData);

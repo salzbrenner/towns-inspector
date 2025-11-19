@@ -1,80 +1,94 @@
-import { decodeUserOp, loadTownsABIs } from '@ops-debugger/core'
-import type { Hex } from 'viem'
+import Alpine from "alpinejs";
+import {
+  decodeUserOp,
+  loadTownsABIs,
+  getEnvironmentName,
+  type Environment,
+} from "@ops-debugger/core";
+import { isHex, type Hex } from "viem";
 
-const { mergedAbi, selectorToName, knownContracts } = loadTownsABIs()
+const environment: Environment = (import.meta.env.VITE_ENVIRONMENT ||
+  "omega") as Environment;
+const { mergedAbi, selectorToName, knownContracts } =
+  loadTownsABIs(environment);
 
-// Decode calldata form
-const decodeForm = document.getElementById('decode-form') as HTMLFormElement
-const calldataInput = document.getElementById('calldata') as HTMLInputElement
-const resultContainer = document.getElementById('result-container') as HTMLElement
-const resultDiv = document.getElementById('result') as HTMLElement
+// Alpine.js component
+Alpine.data("opDebugger", () => ({
+  title: `UserOp Debugger (${environment})`,
+  environment,
+  calldataInput: "",
+  calldataResult: null as any,
+  revertInput: "",
+  revertResult: null as any,
 
-decodeForm.addEventListener('submit', (e) => {
-  e.preventDefault()
-  
-  const calldata = calldataInput.value.trim()
-  
-  if (!calldata) {
-    return
-  }
+  init() {
+    // Set page title
+    document.title = `UserOp Debugger - ${getEnvironmentName(environment)}`;
+    console.log(`✓ Loaded with environment: ${environment}`);
+  },
 
-  const result = decodeUserOp(mergedAbi, selectorToName, calldata as Hex)
-  
-  // Display result
-  resultContainer.style.display = 'block'
-  resultDiv.innerHTML = formatCalldataResult(result)
-})
+  decodeCalldata() {
+    if (!this.calldataInput) return;
 
-function formatCalldataResult(result: any): string {
-  let html = '<h3>Main Function</h3>'
-  
-  if (result.mainFunction.success) {
-    html += `<p><strong>✓ ${result.mainFunction.functionName}</strong></p>`
-    html += `<p><code>Selector: ${result.mainFunction.selector}</code></p>`
-  } else {
-    html += `<p><strong>✗ ${result.mainFunction.error}</strong></p>`
-    if (result.mainFunction.selector) {
-      html += `<p><code>Selector: ${result.mainFunction.selector}</code></p>`
+    if (!isHex(this.calldataInput)) {
+      alert("Invalid calldata");
+      return;
     }
-  }
 
-  if (result.nestedCalls && result.nestedCalls.length > 0) {
-    html += `<h3>Nested Calls (${result.nestedCalls.length})</h3>`
-    
-    result.nestedCalls.forEach((call: any, index: number) => {
-      html += `<details>`
-      html += `<summary><strong>[${index + 1}] ${call.decoded.functionName || 'Unknown'}</strong></summary>`
-      html += `<p>Target: <code>${call.target}</code></p>`
-      html += `<p>Value: ${call.value}</p>`
-      
-      if (call.decoded.success) {
-        html += `<p>Selector: <code>${call.decoded.selector}</code></p>`
-        
-        if (call.decoded.args) {
-          html += '<h4>Arguments:</h4><ul>'
-          for (const [key, value] of Object.entries(call.decoded.args)) {
-            const displayValue = typeof value === 'bigint' ? value.toString() : 
-                                typeof value === 'object' ? JSON.stringify(value) : 
-                                String(value)
-            html += `<li><strong>${key}:</strong> <code>${displayValue.slice(0, 100)}${displayValue.length > 100 ? '...' : ''}</code></li>`
-          }
-          html += '</ul>'
-        }
-      } else {
-        html += `<p>Error: ${call.decoded.error}</p>`
+    try {
+      const result = decodeUserOp(
+        mergedAbi,
+        selectorToName,
+        this.calldataInput
+      );
+      this.calldataResult = result;
+      console.log("Decoded:", result);
+    } catch (error) {
+      console.error("Decode error:", error);
+      alert(
+        "Failed to decode calldata: " +
+          (error instanceof Error ? error.message : String(error))
+      );
+    }
+  },
+
+  decodeRevert() {
+    if (!this.revertInput) return;
+
+    this.revertResult = "<p>Revert decoding coming soon...</p>";
+  },
+
+  formatValue(value: any): string {
+    if (typeof value === "bigint") {
+      return value.toString();
+    }
+    if (Array.isArray(value)) {
+      // Format arrays with newlines for readability if they have objects
+      if (value.length > 0 && typeof value[0] === "object") {
+        return value.map((v, i) => `[${i}] ${this.formatValue(v)}`).join("\n");
       }
-      
-      const contractName = knownContracts.get(call.target.toLowerCase() as Hex)
-      if (contractName) {
-        html += `<p>📍 Contract: ${contractName}</p>`
-      }
-      
-      html += `</details>`
-    })
-  }
+      return `[${value.map(v => this.formatValue(v)).join(", ")}]`;
+    }
+    if (typeof value === "object" && value !== null) {
+      const str = JSON.stringify(value, (_, v) => 
+        typeof v === "bigint" ? v.toString() : v
+      , 2); // Add indentation
+      return str;
+    }
+    const str = String(value);
+    return str;
+  },
 
-  return html
-}
+  getContractName(address: string): string | null {
+    const name = knownContracts.get(address.toLowerCase() as Hex);
+    return name || null;
+  },
+}));
 
-// TODO: Add revert data decoder similar to above
-console.log('UserOp Debugger loaded')
+// Start Alpine
+Alpine.start();
+
+// Add x-cloak styles to hide elements until Alpine loads
+const style = document.createElement("style");
+style.textContent = "[x-cloak] { display: none !important; }";
+document.head.appendChild(style);

@@ -1,18 +1,35 @@
 #!/usr/bin/env bun
 
 import { decodeErrorResult, isHex, type Hex } from "viem";
-import { loadTownsABIs } from "@ops-debugger/core";
+import { loadTownsABIs, type Environment } from "@ops-debugger/core";
 
 async function main() {
-  const revertData = process.argv[2];
+  const args = process.argv.slice(2);
+  let environment: Environment = "omega";
+  let revertData: string | undefined;
+
+  // Parse arguments
+  for (const arg of args) {
+    if (arg === "--alpha" || arg === "-a") {
+      environment = "alpha";
+    } else if (arg === "--omega" || arg === "-o") {
+      environment = "omega";
+    } else if (!revertData) {
+      revertData = arg;
+    }
+  }
 
   if (!revertData || !isHex(revertData)) {
-    console.error("Usage: bun run src/cli/decode-revert.ts <revert-data>");
-    console.error("Example: bun run src/cli/decode-revert.ts 0xf1739e70");
+    console.error("Usage: bun run src/cli/decode-revert.ts [--alpha|--omega] <revert-data>");
+    console.error("Example: bun run src/cli/decode-revert.ts --alpha 0xf1739e70");
+    console.error("");
+    console.error("Options:");
+    console.error("  --alpha, -a    Use alpha environment (Base Sepolia testnet)");
+    console.error("  --omega, -o    Use omega environment (Base mainnet) [default]");
     process.exit(1);
   }
 
-  const { mergedAbi } = loadTownsABIs();
+  const { mergedAbi } = loadTownsABIs(environment);
 
   console.log("\n🔍 Decoding revert data...\n");
   console.log(`Revert Data: ${revertData}`);
