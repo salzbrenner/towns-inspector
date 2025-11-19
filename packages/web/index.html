@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>UserOp Debugger</title>
+    <title>Ops Debugger</title>
     <link
       rel="stylesheet"
       href="https://unpkg.com/@picocss/pico@latest/css/pico.min.css"
@@ -33,10 +33,10 @@
   <body>
     <main class="container" x-data="opDebugger">
       <hgroup>
-        <h1>UserOp Debugger</h1>
+        <h1>Ops Debugger</h1>
         <p x-text="`Environment: ${environment}`"></p>
       </hgroup>
-      
+
       <div class="grid-container">
         <!-- Calldata Box -->
         <article>
@@ -52,164 +52,260 @@
             />
             <button type="submit">Decode</button>
           </form>
-          
+
           <!-- Calldata Result (inside same box) -->
           <div x-show="calldataResult" x-cloak>
-
-
-        <!-- UserOp Type -->
-        <div x-show="calldataResult?.nestedCalls">
-          <h3>UserOp Type</h3>
-          <p>
-            <strong
-              x-text="calldataResult?.mainFunction?.functionName"
-            ></strong>
-          </p>
-        </div>
-
-        <div>
-          <h3>Main Function</h3>
-          <template x-if="calldataResult?.mainFunction.success">
-            <div>
+            <!-- UserOp Type -->
+            <div x-show="calldataResult?.nestedCalls">
+              <h3>UserOp Type</h3>
               <p>
                 <strong
-                  >✓
-                  <span x-text="calldataResult.mainFunction.functionName"></span
+                  x-text="calldataResult?.mainFunction?.functionName"
                 ></strong>
               </p>
-              <p>
-                <code
-                  >Selector:
-                  <span x-text="calldataResult.mainFunction.selector"></span
-                ></code>
-              </p>
+            </div>
 
-              <!-- Main Function Arguments (for execute/executeBatch - simple display) -->
-              <template
-                x-if="calldataResult.nestedCalls && calldataResult.mainFunction.argsWithNames && Object.keys(calldataResult.mainFunction.argsWithNames).length > 0"
-              >
+            <div>
+              <h3>Main Function</h3>
+              <template x-if="calldataResult?.mainFunction.success">
                 <div>
-                  <h4>Arguments:</h4>
+                  <p>
+                    <strong
+                      >✓
+                      <span
+                        x-text="calldataResult.mainFunction.functionName"
+                      ></span
+                    ></strong>
+                  </p>
+                  <p>
+                    <code
+                      >Selector:
+                      <span x-text="calldataResult.mainFunction.selector"></span
+                    ></code>
+                  </p>
+
+                  <!-- Main Function Arguments (for execute/executeBatch - simple display) -->
                   <template
-                    x-for="[key, value] in Object.entries(calldataResult.mainFunction.argsWithNames)"
-                    :key="key"
+                    x-if="calldataResult.nestedCalls && calldataResult.mainFunction.argsWithNames && Object.keys(calldataResult.mainFunction.argsWithNames).length > 0"
                   >
-                    <p>
-                      <strong x-text="key"></strong>:
-                      <code
-                        style="word-break: break-all; white-space: pre-wrap"
-                        x-text="formatValue(value)"
-                      ></code>
-                    </p>
+                    <div>
+                      <h4>Arguments:</h4>
+                      <template
+                        x-for="[key, value] in Object.entries(calldataResult.mainFunction.argsWithNames)"
+                        :key="key"
+                      >
+                        <p>
+                          <strong x-text="key"></strong>:
+                          <code
+                            style="word-break: break-all; white-space: pre-wrap"
+                            x-text="formatValue(value)"
+                          ></code>
+                        </p>
+                      </template>
+                    </div>
+                  </template>
+
+                  <!-- Main Function Arguments (for other functions - accordion display) -->
+                  <template
+                    x-if="!calldataResult.nestedCalls && calldataResult.mainFunction.argsWithNames && Object.keys(calldataResult.mainFunction.argsWithNames).length > 0"
+                  >
+                    <div>
+                      <h4>Arguments:</h4>
+                      <template
+                        x-for="[key, value] in Object.entries(calldataResult.mainFunction.argsWithNames)"
+                        :key="key"
+                      >
+                        <details open>
+                          <summary><strong x-text="key"></strong></summary>
+                          <pre><code x-text="formatValue(value)"></code></pre>
+                        </details>
+                      </template>
+                    </div>
                   </template>
                 </div>
               </template>
-
-              <!-- Main Function Arguments (for other functions - accordion display) -->
-              <template
-                x-if="!calldataResult.nestedCalls && calldataResult.mainFunction.argsWithNames && Object.keys(calldataResult.mainFunction.argsWithNames).length > 0"
-              >
+              <template x-if="!calldataResult?.mainFunction.success">
                 <div>
-                  <h4>Arguments:</h4>
-                  <template
-                    x-for="[key, value] in Object.entries(calldataResult.mainFunction.argsWithNames)"
-                    :key="key"
-                  >
-                    <details open>
-                      <summary><strong x-text="key"></strong></summary>
-                      <pre><code x-text="formatValue(value)"></code></pre>
-                    </details>
-                  </template>
+                  <p>
+                    <strong
+                      >✗
+                      <span x-text="calldataResult?.mainFunction.error"></span
+                    ></strong>
+                  </p>
+                  <p x-show="calldataResult?.mainFunction.selector">
+                    <code
+                      >Selector:
+                      <span
+                        x-text="calldataResult?.mainFunction.selector"
+                      ></span
+                    ></code>
+                  </p>
                 </div>
               </template>
             </div>
-          </template>
-          <template x-if="!calldataResult?.mainFunction.success">
-            <div>
-              <p>
-                <strong
-                  >✗ <span x-text="calldataResult?.mainFunction.error"></span
-                ></strong>
-              </p>
-              <p x-show="calldataResult?.mainFunction.selector">
-                <code
-                  >Selector:
-                  <span x-text="calldataResult?.mainFunction.selector"></span
-                ></code>
-              </p>
-            </div>
-          </template>
-        </div>
 
-        <!-- Nested Calls -->
-        <template
-          x-if="calldataResult?.nestedCalls && calldataResult.nestedCalls.length > 0"
-        >
-          <div>
-            <h3>
-              Nested Calls (<span
-                x-text="calldataResult.nestedCalls.length"
-              ></span
-              >)
-            </h3>
-
+            <!-- Nested Calls -->
             <template
-              x-for="(call, index) in calldataResult.nestedCalls"
-              :key="index"
+              x-if="calldataResult?.nestedCalls && calldataResult.nestedCalls.length > 0"
             >
-              <details>
-                <summary>
-                  <strong
-                    >[<span x-text="index + 1"></span>]
-                    <span x-text="call.decoded.functionName || 'Unknown'"></span
-                  ></strong>
-                </summary>
-                <p>
-                  <strong>Target:</strong> <code x-text="call.target"></code>
-                </p>
-                <p><strong>Value:</strong> <span x-text="call.value"></span></p>
+              <div>
+                <h3>
+                  Nested Calls (<span
+                    x-text="calldataResult.nestedCalls.length"
+                  ></span
+                  >)
+                </h3>
 
-                <template x-if="call.decoded.success">
-                  <div>
+                <template
+                  x-for="(call, index) in calldataResult.nestedCalls"
+                  :key="index"
+                >
+                  <details>
+                    <summary>
+                      <strong
+                        >[<span x-text="index + 1"></span>]
+                        <span
+                          x-text="call.decoded.functionName || 'Unknown'"
+                        ></span
+                      ></strong>
+                    </summary>
                     <p>
-                      <strong>Selector:</strong>
-                      <code x-text="call.decoded.selector"></code>
+                      <strong>Target:</strong>
+                      <code x-text="call.target"></code>
+                    </p>
+                    <p>
+                      <strong>Value:</strong> <span x-text="call.value"></span>
                     </p>
 
-                    <template
-                      x-if="call.decoded.argsWithNames && Object.keys(call.decoded.argsWithNames).length > 0"
-                    >
+                    <template x-if="call.decoded.success">
                       <div>
-                        <h4>Arguments:</h4>
+                        <p>
+                          <strong>Selector:</strong>
+                          <code x-text="call.decoded.selector"></code>
+                        </p>
+
                         <template
-                          x-for="[key, value] in Object.entries(call.decoded.argsWithNames)"
-                          :key="key"
+                          x-if="call.decoded.argsWithNames && Object.keys(call.decoded.argsWithNames).length > 0"
                         >
-                          <details open>
-                            <summary><strong x-text="key"></strong></summary>
-                            <pre><code x-text="formatValue(value)"></code></pre>
-                          </details>
+                          <div>
+                            <h4>Arguments:</h4>
+                            <template
+                              x-for="[key, value] in Object.entries(call.decoded.argsWithNames)"
+                              :key="key"
+                            >
+                              <details open>
+                                <summary>
+                                  <strong x-text="key"></strong>
+                                </summary>
+                                <pre><code x-text="formatValue(value)"></code></pre>
+                              </details>
+                            </template>
+                          </div>
                         </template>
                       </div>
                     </template>
-                  </div>
-                </template>
 
-                <template x-if="!call.decoded.success">
-                  <p>
-                    <strong>Error:</strong>
-                    <span x-text="call.decoded.error"></span>
-                  </p>
-                </template>
+                    <template x-if="!call.decoded.success">
+                      <p>
+                        <strong>Error:</strong>
+                        <span x-text="call.decoded.error"></span>
+                      </p>
+                    </template>
 
-                <p x-show="getContractName(call.target)">
-                  <strong>📍 Contract:</strong>
-                  <span x-text="getContractName(call.target)"></span>
-                </p>
-              </details>
+                    <p x-show="getContractName(call.target)">
+                      <strong>📍 Contract:</strong>
+                      <span x-text="getContractName(call.target)"></span>
+                    </p>
+                  </details>
+                </template>
+              </div>
             </template>
           </div>
-        </template>
+        </article>
+
+        <!-- Wallet Link Box -->
+        <article>
+          <header>
+            <h2>Wallet Link Lookup</h2>
+          </header>
+          <form @submit.prevent="lookupWalletLink">
+            <input
+              type="text"
+              x-model="walletLinkInput"
+              placeholder="0x742d35cc..."
+              required
+            />
+            <button type="submit">Lookup</button>
+          </form>
+
+          <!-- Wallet Link Result (inside same box) -->
+          <div x-show="walletLinkResult" x-cloak>
+            <h3>Results</h3>
+
+            <p x-show="walletLinkResult?.isRootKey">
+              <strong>✓ This address IS the root key</strong>
+              <span
+                x-show="walletLinkResult?.smartAccounts?.[walletLinkResult?.rootKey]"
+              >
+                (Smart Account)</span
+              >
+              <span
+                x-show="!walletLinkResult?.smartAccounts?.[walletLinkResult?.rootKey]"
+              >
+                (EOA)</span
+              >
+            </p>
+            <p x-show="!walletLinkResult?.isRootKey">
+              <strong>→ This address is a linked wallet</strong>
+            </p>
+
+            <p x-show="!walletLinkResult?.isRootKey">
+              <strong>🔑 Root Key:</strong><br />
+              <code x-text="walletLinkResult?.rootKey"></code>
+              <span
+                x-show="walletLinkResult?.smartAccounts?.[walletLinkResult?.rootKey]"
+              >
+                (Smart Account)</span
+              >
+              <span
+                x-show="!walletLinkResult?.smartAccounts?.[walletLinkResult?.rootKey]"
+              >
+                (EOA)</span
+              >
+            </p>
+
+            <h4>
+              🔗 Linked Wallets (<span
+                x-text="walletLinkResult?.linkedWallets?.length || 0"
+              ></span
+              >)
+            </h4>
+            <template x-if="walletLinkResult?.linkedWallets?.length > 0">
+              <ul>
+                <template
+                  x-for="(wallet, index) in walletLinkResult.linkedWallets"
+                  :key="index"
+                >
+                  <li>
+                    <code x-text="wallet"></code>
+                    <span x-show="walletLinkResult?.smartAccounts?.[wallet]">
+                      (Smart Account)</span
+                    >
+                    <span x-show="!walletLinkResult?.smartAccounts?.[wallet]">
+                      (EOA)</span
+                    >
+                    <span
+                      x-show="wallet.toLowerCase() === walletLinkResult.queriedAddress.toLowerCase()"
+                    >
+                      ← (queried)</span
+                    >
+                  </li>
+                </template>
+              </ul>
+            </template>
+            <p x-show="!walletLinkResult?.linkedWallets?.length">
+              <em>(none)</em>
+            </p>
           </div>
         </article>
 
@@ -227,7 +323,7 @@
             />
             <button type="submit">Decode</button>
           </form>
-          
+
           <!-- Revert Result (inside same box) -->
           <div x-show="revertResult" x-cloak>
             <div x-html="revertResult"></div>

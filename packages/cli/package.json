@@ -5,14 +5,16 @@
   "type": "module",
   "bin": {
     "ops-decode": "./dist/decode.js",
-    "ops-decode-revert": "./dist/decode-revert.js"
+    "ops-decode-revert": "./dist/decode-revert.js",
+    "ops-wallet-link": "./dist/wallet-link.js"
   },
   "scripts": {
     "build": "tsc",
     "dev": "tsc --watch",
     "typecheck": "tsc --noEmit",
     "decode": "bun run src/decode.ts",
-    "decode-revert": "bun run src/decode-revert.ts"
+    "decode-revert": "bun run src/decode-revert.ts",
+    "wallet-link": "bun run src/wallet-link.ts"
   },
   "dependencies": {
     "@ops-debugger/core": "workspace:*",

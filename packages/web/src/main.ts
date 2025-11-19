@@ -3,9 +3,10 @@ import {
   decodeUserOp,
   loadTownsABIs,
   getEnvironmentName,
+  getWalletLinkInfo,
   type Environment,
 } from "@ops-debugger/core";
-import { isHex, type Hex } from "viem";
+import { isHex, isAddress, type Hex, type Address } from "viem";
 
 const environment: Environment = (import.meta.env.VITE_ENVIRONMENT ||
   "omega") as Environment;
@@ -20,6 +21,8 @@ Alpine.data("opDebugger", () => ({
   calldataResult: null as any,
   revertInput: "",
   revertResult: null as any,
+  walletLinkInput: "",
+  walletLinkResult: null as any,
 
   init() {
     // Set page title
@@ -56,6 +59,30 @@ Alpine.data("opDebugger", () => ({
     if (!this.revertInput) return;
 
     this.revertResult = "<p>Revert decoding coming soon...</p>";
+  },
+
+  async lookupWalletLink() {
+    if (!this.walletLinkInput) return;
+
+    if (!isAddress(this.walletLinkInput)) {
+      alert("Invalid address");
+      return;
+    }
+
+    try {
+      const result = await getWalletLinkInfo(
+        this.walletLinkInput.toLowerCase() as Address,
+        environment
+      );
+      this.walletLinkResult = result;
+      console.log("Wallet Link Info:", result);
+    } catch (error) {
+      console.error("Wallet link error:", error);
+      alert(
+        "Failed to lookup wallet link: " +
+          (error instanceof Error ? error.message : String(error))
+      );
+    }
   },
 
   formatValue(value: any): string {
