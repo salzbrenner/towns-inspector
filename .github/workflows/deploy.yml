@@ -1,0 +1,54 @@
+name: Deploy to Surge
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'packages/web/**'
+      - 'packages/core/**'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Which environment to deploy'
+        required: true
+        type: choice
+        options:
+          - both
+          - alpha
+          - omega
+        default: 'both'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v1
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install
+
+      - name: Build packages
+        run: bun run build
+
+      - name: Deploy Alpha to Surge
+        if: github.event_name == 'push' || github.event.inputs.environment == 'both' || github.event.inputs.environment == 'alpha'
+        run: |
+          cd packages/web
+          bun run build:alpha
+          npx surge dist towns-inspector-alpha.surge.sh --token ${{ secrets.SURGE_TOKEN }}
+
+      - name: Deploy Omega to Surge
+        if: github.event_name == 'push' || github.event.inputs.environment == 'both' || github.event.inputs.environment == 'omega'
+        run: |
+          cd packages/web
+          bun run build:omega
+          npx surge dist towns-inspector-omega.surge.sh --token ${{ secrets.SURGE_TOKEN }}

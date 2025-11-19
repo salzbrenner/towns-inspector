@@ -10,7 +10,9 @@
     "build": "vite build",
     "build:alpha": "vite build --mode alpha",
     "build:omega": "vite build --mode omega",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "surge:alpha": "npm run build:alpha && surge dist towns-inspector-alpha.surge.sh",
+    "surge:omega": "npm run build:omega && surge dist towns-inspector-omega.surge.sh"
   },
   "dependencies": {
     "@towns-inspector/core": "workspace:*",
