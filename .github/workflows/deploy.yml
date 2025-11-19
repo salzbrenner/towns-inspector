@@ -41,6 +41,9 @@ jobs:
 
       - name: Build core package
         run: cd packages/core && bun run build
+      
+      - name: Verify core build
+        run: ls -la packages/core/dist/
 
       - name: Deploy Alpha to Surge
         if: github.event_name == 'push' || github.event.inputs.environment == 'both' || github.event.inputs.environment == 'alpha'

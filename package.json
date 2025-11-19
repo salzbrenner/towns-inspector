@@ -6,7 +6,8 @@
     "packages/*"
   ],
   "scripts": {
-    "build": "bun run generate && bun run --filter='*' build",
+    "build": "bun run generate && bun run --filter=@towns-inspector/core build && bun run --filter=@towns-inspector/web build",
+    "build:all": "bun run generate && bun run --filter=@towns-inspector/core build && bun run --filter=@towns-inspector/cli build && bun run --filter=@towns-inspector/web build",
     "dev:cli": "bun run --filter=@towns-inspector/cli dev",
     "dev:web": "bun run --filter=@towns-inspector/web dev",
     "generate": "bun run scripts/generate-abis.ts",

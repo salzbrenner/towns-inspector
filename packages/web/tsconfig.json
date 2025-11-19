@@ -12,8 +12,5 @@
     "noEmit": true,
     "strict": true
   },
-  "include": ["src/**/*", "index.html"],
-  "references": [
-    { "path": "../core" }
-  ]
+  "include": ["src/**/*", "index.html"]
 }
