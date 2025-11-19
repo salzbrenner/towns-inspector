@@ -8,6 +8,27 @@
       rel="stylesheet"
       href="https://unpkg.com/@picocss/pico@latest/css/pico.min.css"
     />
+    <style>
+      .grid-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+      .grid-container > article {
+        min-width: 0;
+        overflow-wrap: break-word;
+      }
+      .grid-container > article * {
+        max-width: 100%;
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+      }
+      @media (max-width: 1024px) {
+        .grid-container {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
   </head>
   <body>
     <main class="container" x-data="opDebugger">
@@ -15,27 +36,26 @@
         <h1>UserOp Debugger</h1>
         <p x-text="`Environment: ${environment}`"></p>
       </hgroup>
-      <!-- Decode Calldata -->
-      <article>
-        <header>
-          <h2>Decode Calldata</h2>
-        </header>
-        <form @submit.prevent="decodeCalldata">
-          <input
-            type="text"
-            x-model="calldataInput"
-            placeholder="0x34fcd5be..."
-            required
-          />
-          <button type="submit">Decode</button>
-        </form>
-      </article>
+      
+      <div class="grid-container">
+        <!-- Calldata Box -->
+        <article>
+          <header>
+            <h2>Decode Calldata</h2>
+          </header>
+          <form @submit.prevent="decodeCalldata">
+            <input
+              type="text"
+              x-model="calldataInput"
+              placeholder="0x34fcd5be..."
+              required
+            />
+            <button type="submit">Decode</button>
+          </form>
+          
+          <!-- Calldata Result (inside same box) -->
+          <div x-show="calldataResult" x-cloak>
 
-      <!-- Calldata Result -->
-      <article x-show="calldataResult" x-cloak>
-        <header>
-          <h2>Result</h2>
-        </header>
 
         <!-- UserOp Type -->
         <div x-show="calldataResult?.nestedCalls">
@@ -190,31 +210,30 @@
             </template>
           </div>
         </template>
-      </article>
+          </div>
+        </article>
 
-      <!-- Decode Revert Data -->
-      <article>
-        <header>
-          <h2>Decode Revert Data</h2>
-        </header>
-        <form @submit.prevent="decodeRevert">
-          <input
-            type="text"
-            x-model="revertInput"
-            placeholder="0xf1739e70..."
-            required
-          />
-          <button type="submit">Decode</button>
-        </form>
-      </article>
-
-      <!-- Revert Result -->
-      <article x-show="revertResult" x-cloak>
-        <header>
-          <h2>Revert Result</h2>
-        </header>
-        <div x-html="revertResult"></div>
-      </article>
+        <!-- Revert Box -->
+        <article>
+          <header>
+            <h2>Decode Revert Data</h2>
+          </header>
+          <form @submit.prevent="decodeRevert">
+            <input
+              type="text"
+              x-model="revertInput"
+              placeholder="0xf1739e70..."
+              required
+            />
+            <button type="submit">Decode</button>
+          </form>
+          
+          <!-- Revert Result (inside same box) -->
+          <div x-show="revertResult" x-cloak>
+            <div x-html="revertResult"></div>
+          </div>
+        </article>
+      </div>
     </main>
 
     <script type="module" src="/src/main.ts"></script>
