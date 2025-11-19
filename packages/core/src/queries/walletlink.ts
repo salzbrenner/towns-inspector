@@ -1,7 +1,7 @@
 import { type Address, type Hex, createPublicClient, http } from "viem";
 import { base, baseSepolia } from "viem/chains";
 import WalletLinkAbi from "@towns-protocol/generated/dev/abis/WalletLink.abi";
-import { getDeployments, type Environment } from "./deployments.js";
+import { getDeployments, type Environment } from "../loaders/deployments.js";
 
 export interface WalletLinkInfo {
   queriedAddress: Address;
